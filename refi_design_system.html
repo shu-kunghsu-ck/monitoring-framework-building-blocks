@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Refi Monitor · Component Library</title>
+<style>
+:root{
+  --bg:#ffffff;--bg2:#f7f7f5;--bg3:#f0f0ec;
+  --text:#1a1a18;--text2:#6b6b67;--text3:#a0a09b;
+  --border:rgba(0,0,0,.1);--border2:rgba(0,0,0,.18);
+  --green:#1D9E75;--green-bg:#E1F5EE;--green-text:#085041;
+  --amber:#EF9F27;--amber-bg:#FAEEDA;--amber-text:#633806;
+  --red:#E24B4A;--red-bg:#FCEBEB;--red-text:#791F1F;
+  --blue:#378ADD;--blue-bg:#E6F1FB;--blue-text:#0C447C;
+  --gray:#888780;--gray-bg:#F1EFE8;--gray-text:#444441;
+  --radius:8px;--radius-lg:12px;
+  --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:var(--bg2);color:var(--text);min-height:100vh}
+
+/* ── Top bar ── */
+.topbar{background:var(--bg);border-bottom:1px solid var(--border);padding:0 32px;display:flex;align-items:center;justify-content:space-between;height:56px;position:sticky;top:0;z-index:100}
+.topbar-left{display:flex;align-items:center;gap:16px}
+.logo{font-size:14px;font-weight:600;color:var(--text)}
+.logo span{color:var(--text3);font-weight:400}
+.tag{font-size:11px;padding:2px 8px;border-radius:20px;background:var(--amber-bg);color:var(--amber-text);font-weight:500}
+.topbar-right{display:flex;align-items:center;gap:8px}
+.tbtn{font-size:12px;font-weight:500;padding:6px 14px;border-radius:var(--radius);border:1px solid var(--border2);background:var(--bg);color:var(--text);cursor:pointer;display:flex;align-items:center;gap:6px}
+.tbtn-primary{background:var(--text);color:#fff;border-color:var(--text)}
+.tbtn svg{width:14px;height:14px;flex-shrink:0}
+
+/* ── Layout ── */
+.layout{display:flex;min-height:calc(100vh - 56px)}
+
+/* ── Sidebar ── */
+.sidebar{width:220px;flex-shrink:0;background:var(--bg);border-right:1px solid var(--border);padding:20px 0;position:sticky;top:56px;height:calc(100vh - 56px);overflow-y:auto}
+.sid-section{font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text3);padding:0 20px;margin:16px 0 6px}
+.sid-section:first-child{margin-top:0}
+.sid-item{font-size:13px;color:var(--text2);padding:6px 20px;cursor:pointer;border-left:2px solid transparent;transition:all .1s}
+.sid-item:hover{background:var(--bg2);color:var(--text)}
+.sid-item.active{color:var(--text);font-weight:500;border-left-color:var(--text);background:var(--bg2)}
+
+/* ── Main canvas ── */
+.main{flex:1;padding:32px;overflow-x:hidden}
+.page-title{font-size:22px;font-weight:600;color:var(--text);margin-bottom:4px}
+.page-sub{font-size:14px;color:var(--text2);margin-bottom:32px;line-height:1.5}
+
+/* ── Block section ── */
+.block-section{margin-bottom:48px;scroll-margin-top:72px}
+.block-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid var(--border)}
+.block-meta{display:flex;flex-direction:column;gap:4px}
+.block-num{font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--text3)}
+.block-name{font-size:18px;font-weight:600;color:var(--text)}
+.block-desc{font-size:13px;color:var(--text2);margin-top:2px}
+.variant-count{font-size:12px;color:var(--text3);background:var(--bg3);padding:3px 10px;border-radius:20px;white-space:nowrap;align-self:flex-start;margin-top:4px}
+
+/* ── Variants grid ── */
+.variants{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.variant-wrap{display:flex;flex-direction:column;gap:0}
+.variant-header{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:var(--bg3);border:1px solid var(--border);border-bottom:none;border-radius:var(--radius-lg) var(--radius-lg) 0 0}
+.variant-id{font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--text3)}
+.variant-name{font-size:12px;font-weight:500;color:var(--text2)}
+.variant-copy{width:26px;height:26px;border-radius:6px;border:1px solid var(--border);background:var(--bg);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--text3)}
+.variant-copy:hover{background:var(--bg2);color:var(--text)}
+.variant-body{background:var(--bg);border:1px solid var(--border);border-radius:0 0 var(--radius-lg) var(--radius-lg);padding:14px}
+
+/* ── Component tokens ── */
+.c{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-lg);padding:12px 14px}
+.divider{border:none;border-top:1px solid var(--border);margin:10px 0}
+.row{display:flex;gap:8px;align-items:center}
+.rb{display:flex;justify-content:space-between;align-items:center}
+.sm{font-size:12px;color:var(--text2)}
+.xs{font-size:11px;color:var(--text3)}
+.badge{display:inline-block;font-size:11px;padding:2px 8px;border-radius:20px;font-weight:500;white-space:nowrap}
+.bs{background:var(--green-bg);color:var(--green-text)}
+.bw{background:var(--amber-bg);color:var(--amber-text)}
+.bd{background:var(--red-bg);color:var(--red-text)}
+.bi{background:var(--blue-bg);color:var(--blue-text)}
+.bn{background:var(--gray-bg);color:var(--gray-text)}
+.mc{background:var(--bg2);border-radius:var(--radius);padding:8px 10px}
+.ml{font-size:10px;color:var(--text3);margin-bottom:1px}
+.mv{font-size:17px;font-weight:600;color:var(--text)}
+.md{font-size:10px;margin-top:1px}
+.pos{color:var(--green-text)}.neg{color:var(--red-text)}.neu{color:var(--text3)}
+.bar{height:3px;border-radius:2px;background:var(--bg3);overflow:hidden;margin-top:4px}
+.bf{height:100%;border-radius:2px}
+.cr{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--border)}
+.cr:last-child{border-bottom:none}
+.abox{width:24px;height:24px;border-radius:5px;background:var(--bg2);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:var(--text3);flex-shrink:0}
+.dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.dg{background:var(--green)}.da{background:var(--amber)}.dr{background:var(--red)}.db{background:var(--blue)}.dn{background:#ccc}
+.sp{border-radius:1px}
+.tog{width:28px;height:16px;border-radius:8px;position:relative;flex-shrink:0}
+.ton{background:var(--green)}.tof{background:var(--bg3);border:1px solid var(--border2)}
+.tk{position:absolute;top:2px;width:12px;height:12px;border-radius:50%;background:white}
+.ar{display:flex;gap:8px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--border)}
+.ar:last-child{border-bottom:none;padding-bottom:0}
+.at{font-size:12px;font-weight:600;color:var(--text)}
+.ad{font-size:11px;color:var(--text2);margin-top:1px;line-height:1.5}
+.ac{font-size:11px;color:var(--blue);margin-top:3px;cursor:pointer}
+.tip{background:var(--bg2);border-radius:var(--radius);padding:9px 11px;margin-bottom:8px}
+.tip:last-child{margin-bottom:0}
+.tq{font-size:12px;font-weight:600;color:var(--text);margin-bottom:3px}
+.ta{font-size:11px;color:var(--text2);line-height:1.55}
+.tc{font-size:11px;color:var(--blue);margin-top:5px;cursor:pointer}
+.ai{border:1px solid var(--border);border-radius:var(--radius);padding:9px 11px;margin-bottom:8px}
+.ai:last-child{margin-bottom:0}
+.ait{font-size:12px;font-weight:600;color:var(--text)}
+.aid{font-size:11px;color:var(--text2);margin-top:2px;line-height:1.5}
+.aig{font-size:11px;color:var(--green-text);margin-top:3px}
+.btn{display:inline-block;font-size:11px;font-weight:600;color:var(--blue);border:1px solid var(--border2);border-radius:var(--radius);padding:4px 10px;margin-top:6px;cursor:pointer;background:var(--bg)}
+.fr{display:flex;align-items:center;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--border);font-size:12px}
+.fr:last-child{border-bottom:none}
+.pill{font-size:11px;padding:3px 9px;border-radius:20px;border:1px solid var(--border);color:var(--text2)}
+.psel{background:var(--blue-bg);color:var(--blue-text);border-color:transparent}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.tl-row{display:flex;gap:10px;align-items:flex-start;padding:5px 0}
+.tl-line{width:1px;background:var(--border);margin-left:3px;flex-shrink:0}
+.slider-track{height:4px;background:var(--bg3);border-radius:2px;position:relative;margin-bottom:2px}
+.slider-fill{position:absolute;left:0;top:0;height:100%;background:var(--blue);border-radius:2px}
+.slider-thumb{position:absolute;top:-5px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--blue)}
+.stepper{display:flex;align-items:center;gap:5px}
+.step-btn{width:20px;height:20px;border-radius:5px;border:1px solid var(--border2);background:var(--bg2);display:flex;align-items:center;justify-content:center;font-size:13px;cursor:pointer;color:var(--text2);line-height:1}
+.step-val{font-size:12px;font-weight:600;color:var(--text);min-width:36px;text-align:center}
+.warn-banner{background:var(--amber-bg);border-radius:var(--radius);padding:10px 12px;margin-bottom:10px}
+
+/* ── Toast ── */
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--text);color:#fff;font-size:13px;padding:10px 20px;border-radius:var(--radius-lg);opacity:0;transition:all .25s;pointer-events:none;z-index:999;white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-left">
+    <div class="logo">Refi Monitor <span>/ Component Library</span></div>
+    <div class="tag">Monitoring pattern</div>
+  </div>
+  <div class="topbar-right">
+    <button class="tbtn" onclick="copyAll()">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="9" height="9" rx="1.5"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg>
+      Copy all specs
+    </button>
+    <button class="tbtn tbtn-primary" onclick="exportHTML()">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2v9M4 7l4 4 4-4M2 13h12"/></svg>
+      Export HTML
+    </button>
+  </div>
+</div>
+
+<div class="layout">
+
+<nav class="sidebar">
+  <div class="sid-section">Overview</div>
+  <div class="sid-item active" onclick="scrollTo('top')">Introduction</div>
+  <div class="sid-section">Building blocks</div>
+  <div class="sid-item" onclick="scrollTo('b1')">1 · Data ingestion</div>
+  <div class="sid-item" onclick="scrollTo('b2')">2 · Metrics</div>
+  <div class="sid-item" onclick="scrollTo('b3')">3 · Summaries</div>
+  <div class="sid-item" onclick="scrollTo('b4')">4 · Goals & thresholds</div>
+  <div class="sid-item" onclick="scrollTo('b5')">5 · Alerts</div>
+  <div class="sid-item" onclick="scrollTo('b6')">6 · Education</div>
+  <div class="sid-item" onclick="scrollTo('b7')">7 · Guidance & actions</div>
+</nav>
+
+<main class="main" id="top">
+
+  <div style="margin-bottom:32px">
+    <div class="page-title">Refi timing monitor</div>
+    <div class="page-sub" style="max-width:600px">Component library based on the Monitoring pattern framework. Each building block shows 3 layout variants — use this file as a handoff reference for your design team. User is fully set up: mortgage rate, balance, thresholds, alert preferences, and break-even horizon are all configured.</div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <div style="background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:10px 16px;display:flex;flex-direction:column;gap:2px">
+        <div class="xs">Use case</div>
+        <div style="font-size:13px;font-weight:600;color:var(--text)">Mortgage refi timing</div>
+      </div>
+      <div style="background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:10px 16px;display:flex;flex-direction:column;gap:2px">
+        <div class="xs">Framework</div>
+        <div style="font-size:13px;font-weight:600;color:var(--text)">Monitoring pattern (K. Hsu)</div>
+      </div>
+      <div style="background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:10px 16px;display:flex;flex-direction:column;gap:2px">
+        <div class="xs">Blocks</div>
+        <div style="font-size:13px;font-weight:600;color:var(--text)">7 blocks · 3 variants each</div>
+      </div>
+      <div style="background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:10px 16px;display:flex;flex-direction:column;gap:2px">
+        <div class="xs">State</div>
+        <div style="font-size:13px;font-weight:600;color:var(--green-text)">All 3 triggers met · window open</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- B1 -->
+  <div class="block-section" id="b1">
+    <div class="block-header">
+      <div class="block-meta">
+        <div class="block-num">Block 01</div>
+        <div class="block-name">Automated data ingestion</div>
+        <div class="block-desc">All data sources the refi monitor depends on — mortgage, credit, market rate, home value.</div>
+      </div>
+      <div class="variant-count">3 variants</div>
+    </div>
+    <div class="variants">
+
+      <div class="variant-wrap">
+        <div class="variant-header">
+          <div><div class="variant-id">B1-A</div><div class="variant-name">List with status badges</div></div>
+          <div class="variant-copy" title="Copy spec" onclick="copySpec('B1-A','List with status badges — shows each source as a row with sync status. Use when user needs to audit or reconnect individual sources.')">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="9" height="9" rx="1.5"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg>
+          </div>
+        </div>
+        <div class="variant-body">
+          <div class="cr"><div class="abox">WF</div><div style="flex:1"><div style="font-size:12px;font-weight:600;color:var(--text)">Wells Fargo mortgage</div><div class="xs">7.25% · $412k · synced now</div></div><span class="badge bs">Live</span></div>
+          <div class="cr"><div class="abox">EX</div><div style="flex:1"><div style="font-size:12px;font-weight:600;color:var(--text)">Experian credit</div><div class="xs">741 · Updated today</div></div><span class="badge bs">Live</span></div>
+          <div class="cr"><div class="abox">FM</div><div style="flex:1"><div style="font-size:12px;font-weight:600;color:var(--text)">Freddie Mac rate</div><div class="xs">6.73% · Weekly</div></div><span class="badge bs">Live</span></div>
+          <div class="cr"><div class="abox">ZL</div><div style="flex:1"><div style="font-size:12px;font-weight:600;color:var(--text)">Zillow home value</div><div class="xs">$618k · Stale 8 days</div></div><span class="badge bw">Refresh</span></div>
+          <div class="divider"></div>
+          <span class="btn">+ Add source</span>
+        </div>
+      </div>
+
+      <div class="variant-wrap">
+        <div class="variant-header">
+          <div><div class="variant-id">B1-B</div><div class="variant-name">Grid tiles</div></div>
+          <div class="variant-copy" title="Copy spec" onclick="copySpec('B1-B','Grid tiles — compact 2×2 grid of source status. Best for dashboard overviews where space is limited. Each tile shows status dot, label, and last value.')">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="9" height="9" rx="1.5"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg>
+          </div>
+        </div>
+        <div class="variant-body">
+          <div class="g2" style="margin-bottom:8px">
+            <div class="mc"><div class="row" style="margin-bottom:3px"><div class="dot dg"></div><div class="xs">Live</div></div><div style="font-size:11px;font-weight:600;color:var(--text)">Mortgage</div><div class="xs">7.25% · $412k</div></div>
+            <div class="mc"><div class="row" style="margin-bottom:3px"><div class="dot dg"></div><div class="xs">Live</div></div><div style="font-size:11px;font-weight:600;color:var(--text)">Credit score</div><div class="xs">741 · Good</div></div>
+            <div class="mc"><div class="row" style="margin-bottom:3px"><div class="dot dg"></div><div class="xs">Auto</div></div><div style="font-size:11px;font-weight:600;color:var(--text)">Market rate</div><div class="xs">6.73% weekly</div></div>
+            <div class="mc" style="border:1px dashed var(--border2)"><div class="row" style="margin-bottom:3px"><div class="dot da"></div><div class="xs" style="color:var(--amber-text)">Stale</div></div><div style="font-size:11px;font-weight:600;color:var(--text)">Home value</div><div class="xs">Tap to refresh</div></div>
+          </div>
+          <div class="xs">3 of 4 sources current</div>
+        </div>
+      </div>
+
+      <div class="variant-wrap">
+        <div class="variant-header">
+          <div><div class="variant-id">B1-C</div><div class="variant-name">Manual entry fallback</div></div>
+          <div class="variant-copy" title="Copy spec" onclick="copySpec('B1-C','Manual entry fallback — form fields for when auto-sync is unavailable. Required fields: current rate, balance, years remaining. Show last-saved timestamp.')">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="9" height="9" rx="1.5"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg>
+          </div>
+        </div>
+        <div class="variant-body">
+          <div class="xs" style="margin-bottom:8px">Enter manually if auto-sync unavailable</div>
+          <div style="display:flex;flex-direction:column;gap:7px;margin-bottom:10px">
+            <div><div class="xs" style="margin-bottom:3px">Current mortgage rate</div><div style="height:28px;border:1px solid var(--border2);border-radius:var(--radius);background:var(--bg2);display:flex;align-items:center;padding:0 8px"><span style="font-size:12px;font-weight:600;color:var(--text)">7.25%</span></div></div>
+            <div><div class="xs" style="margin-bottom:3px">Remaining balance</div><div style="height:28px;border:1px solid var(--border2);border-radius:var(--radius);background:var(--bg2);display:flex;align-items:center;padding:0 8px"><span style="font-size:12px;font-weight:600;color:var(--text)">$412,000</span></div></div>
+            <div><div class="xs" style="margin-bottom:3px">Years remaining</div><div style="height:28px;border:1px solid var(--border2);border-radius:var(--radius);background:var(--bg2);display:flex;align-items:center;padding:0 8px"><span style="font-size:12px;font-weight:600;color:var(--text)">22 years</span></div></div>
+          </div>
+          <div class="rb"><span class="xs">Last saved: today</span><span class="btn">Update</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- B2 -->
+  <div class="block-section" id="b2">
+    <div class="block-header">
+      <div class="block-meta">
+        <div class="block-num">Block 02</div>
+        <div class="block-name">Metrics</div>
+        <div class="block-desc">The six key refi signals: rate delta, monthly savings, break-even, your rate, market rate, credit score.</div>
+      </div>
+      <div class="variant-count">3 variants</div>
+    </div>
+    <div class="variants">
+
+      <div class="variant-wrap">
+        <div class="variant-header">
+          <div><div class="variant-id">B2-A</div><div class="variant-name">Full 6-metric grid</div></div>
+          <div class="variant-copy" onclick="copySpec('B2-A','Full 6-metric grid — 3+3 layout. Top row: derived signals (rate delta, savings, break-even). Bottom row: raw inputs (your rate, market rate, credit score). Each cell shows label, value, and directional delta.')">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="9" height="9" rx="1.5"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg>
+          </div>
+        </div>
+        <div class="variant-body">
+          <div class="g3" style="margin-bottom:7px">
+            <div class="mc"><div class="ml">Rate delta</div><div class="mv">−0.52%</div><div class="md pos">Below yours</div></div>
+            <div class="mc"><div class="ml">Mo. savings</div><div class="mv">$178</div><div class="md pos">Est. net</div></div>
+            <div class="mc"><div class="ml">Break-even</div><div class="mv">31 mo</div><div class="md pos">In horizon</div></div>
+          </div>
+          <div class="g3">
+            <div class="mc"><div class="ml">Your rate</div><div class="mv">7.25%</div><div class="md neu">Dec 2022</div></div>
+            <div class="mc"><div class="ml">Market rate</div><div class="mv">6.73%</div><div class="md pos">▼ 3 mo</div></div>
+            <div class="mc"><div class="ml">Credit score</div><div class="mv">741</div><div class="md pos">▲ +12</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="variant-wrap">
+        <div class="variant-header">
+          <div><div class="variant-id">B2-B</div><div class="variant-name">Two-tier by frequency</div></div>
+          <div class="variant-copy" onclick="copySpec('B2-B','Two-tier by frequency — market signals (weekly) on top, personal position signals (on-change) below. Helps user understand which numbers are external vs. derived from their data.')">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="9" height="9" rx="1.5"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg>
+          </div>
+        </div>
+        <div class="variant-body">
+          <div class="xs" style="margin-bottom:5px">Market · weekly</div>
+          <div class="g2" style="margin-bottom:8px">
+            <div class="mc"><div class="ml">30-yr fixed</div><div class="mv">6.73%</div><div class="md pos">▼ 0.38% mo</div></div>
+            <div class="mc"><div class="ml">vs your rate</div><div class="mv">−0.52%</div><div class="md pos">Gap widening</div></div>
+          </div>
+          <div class="xs" style="margin-bottom:5px">Your position · on change</div>
+          <div class="g2">
+            <div class="mc"><div class="ml">Est. savings</div><div class="mv">$178</div><div class="md pos">Above $150 floor</div></div>
+            <div class="mc"><div class="ml">Break-even</div><div class="mv">31 mo</div><div class="md pos">Under 48 mo</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="variant-wrap">
+        <div class="variant-header">
+          <div><div class="variant-id">B2-C</div><div class="variant-name">Hero metric + supporting</div></div>
+          <div class="variant-copy" onclick="copySpec('B2-C','Hero metric + supporting — single large primary number (rate gap) with 2 supporting signals below. Best for high-signal moments when one number tells the story. Include trigger status line.')">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="9" height="9" rx="1.5"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg>
+          </div>
+        </div>
+        <div class="variant-body">
+          <div style="text-align:center;padding:8px 0 12px">
+            <div class="xs" style="margin-bottom:4px">Rate gap</div>
+            <div style="font-size:30px;font-weight:700;color:var(--green)">−0.52%</div>
+            <div style="font-size:11px;color:var(--green-text);margin-top:2px">All 3 triggers met</div>
+          </div>
+          <div class="divider"></div>
+          <div class="g2">
+            <div><div class="xs">Mo. savings</div><div style="font-size:13px;font-weight:600;color:var(--text);margin-top:1px">$178 / mo</div></div>
+            <div><div class="xs">Break-even</div><div style="font-size:13px;font-weight:600;color:var(--text);margin-top:1px">31 months</div></div>
+          </div>
+          <div class="divider"></div>
+          <div class="xs">Freddie Mac · Apr 3, 2026</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- B3 -->
+  <div class="block-section" id="b3">
+    <div class="block-header">
+      <div class="block-meta">
+        <div class="block-num">Block 03</div>
+        <div class="block-name">Summaries & highlights</div>
+        <div class="block-desc">Rate trend and readiness status — showing direction, velocity, and whether the composite trigger is met.</div>
+      </div>
+      <div class="variant-count">3 variants</div>
+    </div>
+    <div class="variants">
+
+      <div class="variant-wrap">
+        <div class="variant-header">
+          <div><div class="variant-id">B3-A</div><div class="variant-name">Rate history bars</div></div>
+          <div class="variant-copy" onclick="copySpec('B3-A','Rate history bars — 5-row horizontal bar chart showing monthly market rate vs user rate (7.25%). Color shifts from gray to green as the gap grows. Show absolute rate and delta per row.')">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="9" height="9" rx="1.5"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg>
+          </div>
+        </div>
+        <div class="variant-body">
+          <div class="rb" style="margin-bottom:8px"><span style="font-size:12px;font-weight:600;color:var(--text)">Market rate · 5 months</span><span class="xs">vs your 7.25%</span></div>
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <div><div class="rb" style="margin-bottom:2px"><span class="sm">Nov</span><span class="xs">7.18% · −0.07%</span></div><div class="bar"><div class="bf" style="width:99%;background:#B4B2A9"></div></div></div>
+            <div><div class="rb" style="margin-bottom:2px"><span class="sm">Jan</span><span class="xs">7.11% · −0.14%</span></div><div class="bar"><div class="bf" style="width:98%;background:#B4B2A9"></div></div></div>
+            <div><div class="rb" style="margin-bottom:2px"><span class="sm">Feb</span><span class="xs">6.98% · −0.27%</span></div><div class="bar"><div class="bf" style="width:96%;background:#5DCAA5"></div></div></div>
+            <div><div class="rb" style="margin-bottom:2px"><span class="sm">Mar</span><span class="xs">6.85% · −0.40%</span></div><div class="bar"><div class="bf" style="width:94%;background:#1D9E75"></div></div></div>
+            <div><div class="rb" style="margin-bottom:2px"><span class="sm" style="font-weight:600">Today</span><span style="font-size:11px;font-weight:600;color:var(--green-text)">6.73% · −0.52%</span></div><div class="bar"><div class="bf" style="width:92%;background:var(--green)"></div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="variant-wrap">
+        <div class="variant-header">
+          <div><div class="variant-id">B3-B</div><div class="variant-name">Sparkline rows</div></div>
+          <div class="variant-copy" onclick="copySpec('B3-B','Sparkline rows — one row per tracked signal with a 6-bar mini trend and status badge. Use when 3+ signals need to be scanned quickly. Bar color encodes direction: gray=neutral, teal=improving, green=strong.')">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="9" height="9" rx="1.5"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg>
+          </div>
+        </div>
+        <div class="variant-body">
+          <div class="cr" style="padding:8px 0">
+            <div style="flex:1"><div style="font-size:12px;font-weight:600;color:var(--text)">30-yr market rate</div><div class="xs">Declining 3 mo</div></div>
+            <div style="display:flex;align-items:flex-end;gap:2px;height:18px"><div class="sp" style="width:5px;height:16px;background:#B4B2A9"></div><div class="sp" style="width:5px;height:13px;background:#B4B2A9"></div><div class="sp" style="width:5px;height:10px;background:#5DCAA5"></div><div class="sp" style="width:5px;height:8px;background:#5DCAA5"></div><div class="sp" style="width:5px;height:5px;background:var(--green)"></div><div class="sp" style="width:5px;height:3px;background:var(--green)"></div></div>
+            <span class="badge bs" style="margin-left:6px">▼ good</span>
+          </div>
+          <div class="cr" style="padding:8px 0">
+            <div style="flex:1"><div style="font-size:12px;font-weight:600;color:var(--text)">Est. monthly savings</div><div class="xs">Growing with gap</div></div>
+            <div style="display:flex;align-items:flex-end;gap:2px;height:18px"><div class="sp" style="width:5px;height:3px;background:#B4B2A9"></div><div class="sp" style="width:5px;height:6px;background:#B4B2A9"></div><div class="sp" style="width:5px;height:9px;background:#5DCAA5"></div><div class="sp" style="width:5px;height:12px;background:#5DCAA5"></div><div class="sp" style="width:5px;height:15px;background:var(--green)"></div><div class="sp" style="width:5px;height:18px;background:var(--green)"></div></div>
+            <span class="badge bs" style="margin-left:6px">▲ good</span>
+          </div>
+          <div class="cr" style="padding:8px 0">
+            <div style="flex:1"><div style="font-size:12px;font-weight:600;color:var(--text)">Credit score</div><div class="xs">Improving</div></div>
+            <div style="display:flex;align-items:flex-end;gap:2px;height:18px"><div class="sp" style="width:5px;height:8px;background:#B4B2A9"></div><div class="sp" style="width:5px;height:9px;background:#B4B2A9"></div><div class="sp" style="width:5px;height:11px;background:#B4B2A9"></div><div class="sp" style="width:5px;height:13px;background:#5DCAA5"></div><div class="sp" style="width:5px;height:15px;background:#5DCAA5"></div><div class="sp" style="width:5px;height:18px;background:var(--green)"></div></div>
+            <span class="badge bi" style="margin-left:6px">741</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="variant-wrap">
+        <div class="variant-header">
+          <div><div class="variant-id">B3-C</div><div class="variant-name">Trigger checklist bar</div></div>
+          <div class="variant-copy" onclick="copySpec('B3-C','Trigger checklist bar — segmented progress bar showing composite trigger status, with each condition listed below. Most scannable way to answer: is the window open? All green = act now state.')">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="9" height="9" rx="1.5"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg>
+          </div>
+        </div>
+        <div class="variant-body">
+          <div class="rb" style="margin-bottom:8px"><span style="font-size:12px;font-weight:600;color:var(--text)">Refi readiness</span><div class="row"><div class="dot dg"></div><span style="font-size:11px;color:var(--green-text)">All triggers met</span></div></div>
+          <div style="display:flex;height:5px;border-radius:3px;overflow:hidden;gap:1px;margin-bottom:10px">
+            <div style="flex:1;background:var(--green);border-radius:3px 0 0 3px"></div>
+            <div style="flex:1;background:var(--green)"></div>
+            <div style="flex:1;background:var(--green);border-radius:0 3px 3px 0"></div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:5px">
+            <div class="rb"><span class="xs">Rate gap ≥ 0.25%</span><span style="font-size:11px;font-weight:600;color:var(--green-text)">0.52% ✓</span></div>
+            <div class="rb"><span class="xs">Savings ≥ $150/mo</span><span style="font-size:11px;font-weight:600;color:var(--green-text)">$178 ✓</span></div>
+            <div class="rb"><span class="xs">Break-even ≤ 48 mo</span><span style="font-size:11px;font-weight:600;color:var(--green-text)">31 mo ✓</span></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- B4 -->
+  <div class="block-section" id="b4">
+    <div class="block-header">
+      <div class="block-meta">
+        <div class="block-num">Block 04</div>
+        <div class="block-name">Goals & thresholds</div>
+        <div class="block-desc">Three user-set triggers that define when the refi window is open: rate floor, savings floor, stay horizon.</div>
+      </div>
+      <div class="variant-count">3 variants</div>
+    </div>
+    <div class="variants">
+
+      <div class="variant-wrap">
+        <div class="variant-header">
+          <div><div class="variant-id">B4-A</div><div class="variant-name">Toggle list + progress</div></div>
+          <div class="variant-copy" onclick="copySpec('B4-A','Toggle list + progress — each threshold shown as a row with label, current vs target, a mini progress bar, and an on/off toggle. Progress bar color: green=met, amber=approaching, gray=paused.')">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="9" height="9" rx="1.5"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg>
+          </div>
+        </div>
+        <div class="variant-body">
+          <div style="display:flex;align-items:flex-start;gap:8px;margin-bottom:10px"><div style="flex:1"><div style="font-size:12px;font-weight:600;color:var(--text)">Rate threshold</div><div class="xs" style="margin-top:1px">Below 7.00% · now 6.73%</div><div class="bar" style="margin-top:4px"><div class="bf" style="width:100%;background:var(--green)"></div></div></div><div class="tog ton"><div class="tk" style="left:14px"></div></div></div>
+          <div style="display:flex;align-items:flex-start;gap:8px;margin-bottom:10px"><div style="flex:1"><div style="font-size:12px;font-weight:600;color:var(--text)">Min. monthly savings</div><div class="xs" style="margin-top:1px">Above $150 · now $178</div><div class="bar" style="margin-top:4px"><div class="bf" style="width:100%;background:var(--green)"></div></div></div><div class="tog ton"><div class="tk" style="left:14px"></div></div></div>
+          <div style="display:flex;align-items:flex-start;gap:8px"><div style="flex:1"><div style="font-size:12px;font-weight:600;color:var(--text)">Stay horizon</div><div class="xs" style="margin-top:1px">Break-even under 48 mo · now 31 mo</div><div class="bar" style="margin-top:4px"><div class="bf" style="width:65%;background:var(--blue)"></div></div></div><div class="tog ton"><div class="tk" style="left:14px"></div></div></div>
+          <div class="divider"></div>
+          <span class="btn">Edit triggers</span>
+        </div>
+      </div>
+
+      <div class="variant-wrap">
+        <div class="variant-header">
+          <div><div class="variant-id">B4-B</div><div class="variant-name">Slider inputs</div></div>
+          <div class="variant-copy" onclick="copySpec('B4-B','Slider inputs — each threshold controlled by a labeled range slider. Show current value at right, min/max labels below. Three sliders: rate threshold (5–9%), savings floor ($0–$500), break-even max (12–84 mo).')">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="9" height="9" rx="1.5"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg>
+          </div>
+        </div>
+        <div class="variant-body">
+          <div style="margin-bottom:12px"><div class="rb" style="margin-bottom:5px"><span class="sm">Alert when rate drops below</span><span style="font-size:12px;font-weight:600;color:var(--text)">7.00%</span></div><div class="slider-track"><div class="slider-fill" style="width:45%"></div><div class="slider-thumb" style="left:38%"></div></div><div class="rb" style="margin-top:3px"><span class="xs">5%</span><span class="xs">9%</span></div></div>
+          <div style="margin-bottom:12px"><div class="rb" style="margin-bottom:5px"><span class="sm">Min. monthly savings to act</span><span style="font-size:12px;font-weight:600;color:var(--text)">$150</span></div><div class="slider-track"><div class="slider-fill" style="width:30%"></div><div class="slider-thumb" style="left:23%"></div></div><div class="rb" style="margin-top:3px"><span class="xs">$0</span><span class="xs">$500</span></div></div>
+          <div><div class="rb" style="margin-bottom:5px"><span class="sm">Max break-even I'll accept</span><span style="font-size:12px;font-weight:600;color:var(--text)">48 mo</span></div><div class="slider-track"><div class="slider-fill" style="width:50%"></div><div class="slider-thumb" style="left:43%"></div></div><div class="rb" style="margin-top:3px"><span class="xs">12 mo</span><span class="xs">84 mo</span></div></div>
+        </div>
+      </div>
+
+      <div class="variant-wrap">
+        <div class="variant-header">
+          <div><div class="variant-id">B4-C</div><div class="variant-name">Stepper controls</div></div>
+          <div class="variant-copy" onclick="copySpec('B4-C','Stepper controls — +/− buttons for precise threshold entry. Best for mobile or when exact values matter more than range exploration. Show met/unmet status as a subtitle per row. Note: changes apply at next weekly rate update.')">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="9" height="9" rx="1.5"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg>
+          </div>
+        </div>
+        <div class="variant-body">
+          <div class="fr"><div><div style="font-size:12px;font-weight:600;color:var(--text)">Rate threshold</div><div class="xs">Currently met</div></div><div class="stepper"><div class="step-btn">−</div><span class="step-val">7.00%</span><div class="step-btn">+</div></div></div>
+          <div class="fr"><div><div style="font-size:12px;font-weight:600;color:var(--text)">Savings floor</div><div class="xs">Currently met</div></div><div class="stepper"><div class="step-btn">−</div><span class="step-val">$150</span><div class="step-btn">+</div></div></div>
+          <div class="fr"><div><div style="font-size:12px;font-weight:600;color:var(--text)">Stay horizon</div><div class="xs">Break-even inside</div></div><div class="stepper"><div class="step-btn">−</div><span class="step-val">48 mo</span><div class="step-btn">+</div></div></div>
+          <div class="divider"></div>
+          <div class="xs">Changes apply at next weekly rate update</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- B5 -->
+  <div class="block-section" id="b5">
+    <div class="block-header">
+      <div class="block-meta">
+        <div class="block-num">Block 05</div>
+        <div class="block-name">Alerts & notifications</div>
+        <div class="block-desc">Proactive refi alerts — each matched to a state, with snooze/dismiss controls and notification preferences.</div>
+      </div>
+      <div class="variant-count">3 variants</div>
+    </div>
+    <div class="variants">
+
+      <div class="variant-wrap">
+        <div class="variant-header">
+          <div><div class="variant-id">B5-A</div><div class="variant-name">Alert feed</div></div>
+          <div class="variant-copy" onclick="copySpec('B5-A','Alert feed — stacked alert rows with severity dot, title, description, CTA link, and state badge. States: Act (amber dot), FYI (blue dot), Watch (gray dot). Every alert must have a CTA except Watch-state items.')">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="9" height="9" rx="1.5"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg>
+          </div>
+        </div>
+        <div class="variant-body">
+          <div class="ar"><div class="dot da" style="margin-top:3px;flex-shrink:0"></div><div style="flex:1"><div class="at">All 3 triggers met — window open</div><div class="ad">Rate 0.52% below yours · $178/mo · break-even 31 mo inside horizon.</div><div class="ac">Get pre-qualified →</div></div><span class="badge bw">Act</span></div>
+          <div class="ar"><div class="dot db" style="margin-top:3px;flex-shrink:0"></div><div style="flex:1"><div class="at">Credit score +12 pts — stronger rate offer</div><div class="ad">741 puts you in good tier. May improve rate by 0.1–0.2%.</div></div><span class="badge bi">FYI</span></div>
+          <div class="ar"><div class="dot dn" style="margin-top:3px;flex-shrink:0"></div><div style="flex:1"><div class="at">Rate declining 3 months in a row</div><div class="ad">Trend may widen the gap further before reversing.</div></div><span class="badge bn">Watch</span></div>
+        </div>
+      </div>
+
+      <div class="variant-wrap">
+        <div class="variant-header">
+          <div><div class="variant-id">B5-B</div><div class="variant-name">Persistent banner</div></div>
+          <div class="variant-copy" onclick="copySpec('B5-B','Persistent banner — full-width amber takeover card for composite-trigger state. Includes full context (rate, savings, break-even), primary CTA, snooze (30 days), and dismiss. Below it, show the most recent resolved/snoozed alert for loop context.')">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="9" height="9" rx="1.5"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg>
+          </div>
+        </div>
+        <div class="variant-body">
+          <div class="warn-banner">
+            <div class="rb" style="margin-bottom:4px"><div style="font-size:12px;font-weight:600;color:var(--amber-text)">Your refi window is open</div><span class="badge bw">Now</span></div>
+            <div style="font-size:11px;color:var(--amber-text);line-height:1.5;margin-bottom:6px">Rate is 0.52% below yours. $178/mo saved, 31-month break-even inside your 48-month horizon. First time all 3 triggers have been met.</div>
+            <div class="row" style="gap:8px"><span class="btn" style="margin-top:0;color:var(--amber-text);border-color:var(--amber)">Get pre-qualified →</span><span style="font-size:11px;color:var(--amber-text);cursor:pointer;opacity:.7">Snooze 30 days</span><span style="font-size:11px;color:var(--amber-text);cursor:pointer;opacity:.7">Dismiss</span></div>
+          </div>
+          <div class="ar" style="padding:6px 0"><div class="dot dn" style="margin-top:3px;flex-shrink:0"></div><div><div class="at">Mar 2025 · snoozed</div><div class="ad">Rate was 0.28% below yours. You weren't ready.</div></div><span class="badge bn" style="margin-left:auto">Done</span></div>
+        </div>
+      </div>
+
+      <div class="variant-wrap">
+        <div class="variant-header">
+          <div><div class="variant-id">B5-C</div><div class="variant-name">Notification settings</div></div>
+          <div class="variant-copy" onclick="copySpec('B5-C','Notification settings — 4-row toggle list mapping alert type to delivery format. Push: composite trigger only. In-app card: single trigger met. Weekly digest: rate summary. Email: off by default. Footer note: snooze blocks all alert types for 30 days.')">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="9" height="9" rx="1.5"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg>
+          </div>
+        </div>
+        <div class="variant-body">
+          <div class="fr"><div><div style="font-size:12px;font-weight:600;color:var(--text)">Push · all 3 triggers met</div><div class="xs">Composite signal only</div></div><div class="tog ton"><div class="tk" style="left:14px"></div></div></div>
+          <div class="fr"><div><div style="font-size:12px;font-weight:600;color:var(--text)">In-app card · rate crosses threshold</div><div class="xs">Single trigger met</div></div><div class="tog ton"><div class="tk" style="left:14px"></div></div></div>
+          <div class="fr"><div><div style="font-size:12px;font-weight:600;color:var(--text)">Weekly rate digest</div><div class="xs">Every Sunday</div></div><div class="tog ton"><div class="tk" style="left:14px"></div></div></div>
+          <div class="fr"><div><div style="font-size:12px;font-weight:600;color:var(--text);color:var(--text3)">Email alerts</div><div class="xs">Off</div></div><div class="tog tof"><div class="tk" style="left:2px"></div></div></div>
+          <div class="divider"></div>
+          <div class="xs">Snooze pauses all alert types for 30 days</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- B6 -->
+  <div class="block-section" id="b6">
+    <div class="block-header">
+      <div class="block-meta">
+        <div class="block-num">Block 06</div>
+        <div class="block-name">Contextual education</div>
+        <div class="block-desc">Refi explanations embedded where questions arise — break-even, pre-qual impact, rate lock, closing costs.</div>
+      </div>
+      <div class="variant-count">3 variants</div>
+    </div>
+    <div class="variants">
+
+      <div class="variant-wrap">
+        <div class="variant-header">
+          <div><div class="variant-id">B6-A</div><div class="variant-name">Inline FAQ</div></div>
+          <div class="variant-copy" onclick="copySpec('B6-A','Inline FAQ — 2 pre-answered questions in stacked tip cards, followed by a pill row of related topics. Questions should be exactly what the user is wondering at this moment in the flow. Max 3 lines per answer.')">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="9" height="9" rx="1.5"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg>
+          </div>
+        </div>
+        <div class="variant-body">
+          <div class="tip"><div class="tq">How is break-even calculated?</div><div class="ta">Closing costs ÷ monthly savings = break-even months. At $178/mo and ~$5,500 closing costs, that's 31 months. If you stay past that point, the refi pays for itself.</div></div>
+          <div class="tip"><div class="tq">Does pre-qualifying affect my credit?</div><div class="ta">No. A pre-qual uses a soft pull that is not visible to other lenders and does not change your score. A hard inquiry only happens if you formally apply.</div></div>
+          <div class="divider"></div>
+          <div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:4px">
+            <span class="pill">Rate lock</span>
+            <span class="pill">Cash-out vs rate refi</span>
+            <span class="pill">Closing costs</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="variant-wrap">
+        <div class="variant-header">
+          <div><div class="variant-id">B6-B</div><div class="variant-name">Contextual tooltip</div></div>
+          <div class="variant-copy" onclick="copySpec('B6-B','Contextual tooltip — a 2-3 sentence plain-language summary of the current state, with one bolded key number inline. Below it, a definition card for the most likely unfamiliar term. End with an AI ask-me-more CTA.')">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="9" height="9" rx="1.5"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg>
+          </div>
+        </div>
+        <div class="variant-body">
+          <div style="font-size:12px;color:var(--text2);line-height:1.6;margin-bottom:10px">Market rate is <span style="font-weight:600;color:var(--text)">6.73%</span> — that's <span style="font-weight:600;color:var(--green-text)">0.52% below your rate</span>. On your $412k balance, that gap is worth roughly $178 saved per month after closing costs, with a 31-month break-even.</div>
+          <div style="background:var(--bg2);border-radius:var(--radius);padding:8px 11px;margin-bottom:8px"><div style="font-size:10px;font-weight:700;color:var(--text3);margin-bottom:3px">What is the Freddie Mac rate?</div><div style="font-size:11px;color:var(--text2);line-height:1.5">The national average for a 30-year fixed mortgage, published weekly by Freddie Mac. It's the benchmark used to gauge where rates are heading.</div></div>
+          <div style="font-size:11px;color:var(--blue);cursor:pointer">Walk me through my specific numbers ↗</div>
+        </div>
+      </div>
+
+      <div class="variant-wrap">
+        <div class="variant-header">
+          <div><div class="variant-id">B6-C</div><div class="variant-name">Topic chip selector</div></div>
+          <div class="variant-copy" onclick="copySpec('B6-C','Topic chip selector — horizontal chip row (4 topics), with active chip highlighted in blue. Selected chip controls the answer shown in the tip card below. Use when there are 4+ education topics and you need to keep the view compact.')">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="9" height="9" rx="1.5"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg>
+          </div>
+        </div>
+        <div class="variant-body">
+          <div class="xs" style="margin-bottom:7px">What do you want to understand?</div>
+          <div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px">
+            <span class="pill psel">Break-even</span>
+            <span class="pill">Rate lock</span>
+            <span class="pill">Pre-qual</span>
+            <span class="pill">Closing costs</span>
+          </div>
+          <div class="tip" style="margin-bottom:0"><div class="tq">Break-even explained</div><div class="ta">The number of months until cumulative savings exceed your closing costs. At $178/mo saved and ~$5,500 in costs: 31 months. Every month past that, you're net positive on the refi.</div><div class="tc">How do I estimate my closing costs? ↗</div></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- B7 -->
+  <div class="block-section" id="b7">
+    <div class="block-header">
+      <div class="block-meta">
+        <div class="block-num">Block 07</div>
+        <div class="block-name">Dynamic guidance & actions</div>
+        <div class="block-desc">Specific next steps ranked by the user's situation — refi now, wait and watch, or dismiss — plus loop history.</div>
+      </div>
+      <div class="variant-count">3 variants</div>
+    </div>
+    <div class="variants">
+
+      <div class="variant-wrap">
+        <div class="variant-header">
+          <div><div class="variant-id">B7-A</div><div class="variant-name">Ranked action list</div></div>
+          <div class="variant-copy" onclick="copySpec('B7-A','Ranked action list — 3 action cards stacked. Card 1 (recommended): blue accent border, Best move badge, specific CTA button. Card 2 (alternative): neutral, lower-commitment option. Card 3 (hold): no CTA, just a system-will-watch message. Never show fewer than 3 options.')">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="9" height="9" rx="1.5"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg>
+          </div>
+        </div>
+        <div class="variant-body">
+          <div class="ai" style="border:1px solid var(--blue)">
+            <div class="rb"><div class="ait">Get pre-qualified now</div><span class="badge bi">Best move</span></div>
+            <div class="aid">All 3 triggers met. Takes 2 min, no credit impact. Means you're ready to lock a rate immediately when you decide.</div>
+            <div class="aig">$178/mo saved · $42,700 over loan life</div>
+            <span class="btn">Start pre-qualification ↗</span>
+          </div>
+          <div class="ai">
+            <div class="rb"><div class="ait">Snooze and watch one more month</div><span class="badge bn">If not ready</span></div>
+            <div class="aid">Rates have been falling 3 months. Waiting could improve savings. Risk: rates can reverse. Re-alert fires only if conditions change materially.</div>
+            <span class="btn">Snooze 30 days</span>
+          </div>
+          <div class="ai">
+            <div class="rb"><div class="ait">Dismiss for now</div><span class="badge bn">Not the time</span></div>
+            <div class="aid">System stays quiet. Re-surfaces only if rate gap widens significantly or conditions shift.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="variant-wrap">
+        <div class="variant-header">
+          <div><div class="variant-id">B7-B</div><div class="variant-name">Impact comparison</div></div>
+          <div class="variant-copy" onclick="copySpec('B7-B','Impact comparison — 3-row bar comparison of act-now vs wait vs do-nothing outcomes. Each row: label, outcome description, horizontal bar (green/gray/red). Below bars: key numbers summary. CTA + snooze link at bottom.')">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="9" height="9" rx="1.5"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg>
+          </div>
+        </div>
+        <div class="variant-body">
+          <div class="sm" style="margin-bottom:8px">Refi now vs wait vs stay:</div>
+          <div style="display:flex;flex-direction:column;gap:7px;margin-bottom:10px">
+            <div><div class="rb" style="margin-bottom:2px"><span class="xs">Refi now at 6.73%</span><span style="font-size:11px;font-weight:600;color:var(--green-text)">$178/mo saved</span></div><div class="bar"><div class="bf" style="width:100%;background:var(--green)"></div></div></div>
+            <div><div class="rb" style="margin-bottom:2px"><span class="xs">Wait 30 days</span><span style="font-size:11px;font-weight:600;color:var(--text3)">Unknown — could shift</span></div><div class="bar"><div class="bf" style="width:60%;background:#B4B2A9"></div></div></div>
+            <div><div class="rb" style="margin-bottom:2px"><span class="xs">Stay at 7.25%</span><span style="font-size:11px;font-weight:600;color:var(--red-text)">$178/mo uncaptured</span></div><div class="bar"><div class="bf" style="width:20%;background:var(--red)"></div></div></div>
+          </div>
+          <div class="xs" style="margin-bottom:8px">Break-even 31 mo · horizon 48 mo · $42,700 total opportunity</div>
+          <div class="divider"></div>
+          <div class="row" style="gap:10px"><span class="btn">Start pre-qual →</span><span style="font-size:11px;color:var(--text3);cursor:pointer">Snooze 30 days</span></div>
+        </div>
+      </div>
+
+      <div class="variant-wrap">
+        <div class="variant-header">
+          <div><div class="variant-id">B7-C</div><div class="variant-name">Alert loop history</div></div>
+          <div class="variant-copy" onclick="copySpec('B7-C','Alert loop history — vertical timeline showing past alerts with date, conditions, and outcome (dismissed/snoozed/acted). Color encodes outcome: gray=dismissed, amber=snoozed, green=active/acted. Footer note: system learns from dismissals to avoid repeat false positives.')">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="9" height="9" rx="1.5"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg>
+          </div>
+        </div>
+        <div class="variant-body">
+          <div class="xs" style="margin-bottom:8px">Past alert outcomes</div>
+          <div>
+            <div class="tl-row"><div style="display:flex;flex-direction:column;align-items:center;flex-shrink:0"><div style="width:8px;height:8px;border-radius:50%;background:#B4B2A9"></div><div class="tl-line" style="height:28px"></div></div><div style="padding-bottom:8px"><div style="font-size:11px;font-weight:600;color:var(--text)">Jan 2025 · 0.14% gap · break-even 52 mo</div><div class="xs">Outside 48-mo horizon · dismissed</div></div></div>
+            <div class="tl-row"><div style="display:flex;flex-direction:column;align-items:center;flex-shrink:0"><div style="width:8px;height:8px;border-radius:50%;background:var(--amber)"></div><div class="tl-line" style="height:28px"></div></div><div style="padding-bottom:8px"><div style="font-size:11px;font-weight:600;color:var(--text)">Mar 2025 · 0.28% gap · $94/mo · 41 mo</div><div class="xs">Savings below floor · snoozed 30 days</div></div></div>
+            <div class="tl-row"><div style="display:flex;flex-direction:column;align-items:center;flex-shrink:0"><div style="width:8px;height:8px;border-radius:50%;background:var(--green)"></div></div><div><div style="font-size:11px;font-weight:600;color:var(--green-text)">Today · 0.52% gap · $178/mo · 31 mo</div><div class="xs">All 3 triggers met · awaiting response</div></div></div>
+          </div>
+          <div class="divider"></div>
+          <div class="xs">Alert fired only because conditions meaningfully improved from last time</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div style="height:48px"></div>
+</main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+function showToast(msg){
+  var t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  setTimeout(function(){t.classList.remove('show')},2200);
+}
+function copySpec(id,desc){
+  var text='Component: '+id+'\n'+desc;
+  navigator.clipboard.writeText(text).then(function(){showToast('Copied spec for '+id)}).catch(function(){showToast('Spec: '+desc.slice(0,60)+'...')});
+}
+function copyAll(){
+  var specs=[
+    'B1-A: List with status badges — shows each source as a row with sync status.',
+    'B1-B: Grid tiles — compact 2×2 source status tiles.',
+    'B1-C: Manual entry fallback — form for rate, balance, years remaining.',
+    'B2-A: Full 6-metric grid — derived signals top row, raw inputs bottom row.',
+    'B2-B: Two-tier by frequency — market weekly vs personal position on-change.',
+    'B2-C: Hero metric + supporting — large rate gap number with savings and break-even.',
+    'B3-A: Rate history bars — 5-month horizontal bars colored by gap size.',
+    'B3-B: Sparkline rows — per-signal 6-bar mini trends with status badges.',
+    'B3-C: Trigger checklist bar — segmented bar + 3 condition rows showing ✓ status.',
+    'B4-A: Toggle list + progress — each threshold with progress bar and on/off toggle.',
+    'B4-B: Slider inputs — range sliders for rate threshold, savings floor, break-even max.',
+    'B4-C: Stepper controls — +/− buttons for precise threshold entry.',
+    'B5-A: Alert feed — stacked rows with severity dot, description, CTA, state badge.',
+    'B5-B: Persistent banner — amber takeover card for composite-trigger state.',
+    'B5-C: Notification settings — 4-row toggle list mapping trigger type to delivery format.',
+    'B6-A: Inline FAQ — 2 pre-answered questions + related topic pills.',
+    'B6-B: Contextual tooltip — plain-language summary + term definition card + AI CTA.',
+    'B6-C: Topic chip selector — 4 chips controlling which explanation is shown.',
+    'B7-A: Ranked action list — 3 action cards: recommended, alternative, dismiss.',
+    'B7-B: Impact comparison — act vs wait vs do-nothing outcome bars.',
+    'B7-C: Alert loop history — vertical timeline of past alert outcomes.'
+  ].join('\n\n');
+  navigator.clipboard.writeText(specs).then(function(){showToast('All 21 component specs copied')}).catch(function(){showToast('Copy failed — try a different browser')});
+}
+function exportHTML(){
+  var html=document.documentElement.outerHTML;
+  var blob=new Blob([html],{type:'text/html'});
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='refi-monitor-component-library.html';
+  a.click();
+  showToast('Downloading refi-monitor-component-library.html');
+}
+function scrollTo(id){
+  var el=id==='top'?document.getElementById('top'):document.getElementById(id);
+  if(el)el.scrollIntoView({behavior:'smooth',block:'start'});
+  document.querySelectorAll('.sid-item').forEach(function(i){i.classList.remove('active')});
+  event.target.classList.add('active');
+}
+</script>
+</body>
+</html>
